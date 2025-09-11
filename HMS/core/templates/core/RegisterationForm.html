@@ -1,0 +1,65 @@
+{%load static%}
+<link rel="stylesheet" href="{% static 'core/style.css' %}">
+<form method="post" class="form-container">
+    {% csrf_token %}
+
+    <!-- Full Name -->
+    <div class="form-group">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" name="fname" placeholder="Enter your fname">
+    </div>
+
+    <div class="form-group">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="lname" placeholder="Enter your lname">
+    </div>
+    
+    <div class="form-group">
+        <label for="usn">USN</label>
+        <input type="text" id="usn" name="usn" placeholder="Enter your usn">
+    </div>
+
+    <div class="form-group">
+        <label for="contact_no">Contact No</label>
+        <input type="number" id="contact_no" name="contact_no" placeholder="Enter your contact">
+    </div>
+    
+
+    <!-- Email -->
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com">
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob">
+    </div>
+
+    <!-- Gender -->
+    <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+            <label><input type="radio" name="gender" value="M"> Male</label>
+            <label><input type="radio" name="gender" value="F"> Female</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Course</label>
+        <div class="radio-group">
+            <label><input type="radio" name="course" value="CSE"> CSE</label>
+            <label><input type="radio" name="course" value="ISE"> ISE</label>
+        </div>
+    </div>
+
+    <!-- Address -->
+    <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Enter your address"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn-submit">Submit</button>
+</form>

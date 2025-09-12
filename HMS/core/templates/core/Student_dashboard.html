@@ -1,0 +1,23 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'core/dashboard.css' %}">
+
+    <div class="dashboard">
+    <h2>{{ request.user.first_name }}'s Dashboard</h2>
+    <div class="options">
+        <a href="{% url 'student_profile' %}" class="option">
+            <span>Profile</span>
+        </a>
+        <a href="{% url 'fee_details' %}" class="option">
+            <span>Fee Payments</span>
+        </a>
+        <a href="{% url 'complaints_std' %}" class="option">
+            <span>Complaints/Maintance Request</span>
+        </a>
+        <a href="{% url 'homeurl' %}" class="option">
+            <span>Room Change Request</span>
+        </a>
+    </div>
+</div>
+
+</div>

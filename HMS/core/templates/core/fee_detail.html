@@ -1,0 +1,33 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/fee_detail.css' %}">
+
+<h2>Fee Details</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Academic Year</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Paid On</th>
+            <th>Pay/Receipt</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fee in fees %}
+        <tr>
+            <td>{{ fee.academic_year }}</td>
+            <td>{{ fee.amount }}</td>
+            <td><b>{{ fee.is_paid|yesno:"Paid,Pending" }}</b></td>
+            <td>{{ fee.paid_on|default:"-" }}</td>
+            <td><b>
+                {% if not fee.is_paid %}
+                    <a href={% url "homeurl" %}>Pay</a>
+                {% else %}
+                    <a href={% url "receipt" fee.id %}>Receipt</a>
+                {% endif %}
+            </b></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,44 @@
+{%load static%}
+
+ <link rel="stylesheet" href="{% static 'core/profile.css' %}">
+<body>
+    <div class="profile-card">
+    <h2>{{ StudentDetail.fname }}'s Profile</h2>
+    <div class="profile-details">
+        <div class="profile-item">
+            <span class="label">Full Name:</span>
+            <span class="value">{{ StudentDetail.fname }} {{ StudentDetail.lname }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="label">USN:</span>
+            <span class="value">{{ StudentDetail.usn }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="label">Course:</span>
+            <span class="value">{{ StudentDetail.course }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="label">Date Of Birth:</span>
+            <span class="value">{{ StudentDetail.dob }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="label">Gender:</span>
+            <span class="value">{{ StudentDetail.gender }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="label">Contact Number:</span>
+            <span class="value">{{ StudentDetail.contact_no }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="label">E-mail:</span>
+            <span class="value">{{ StudentDetail.email }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="label">Address:</span>
+            <span class="value">{{ StudentDetail.address }}</span>
+        </div>
+    </div>
+</div>
+
+</body>
+ 

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh; /* full screen height */
+            display: flex;
+            justify-content: center; /* center horizontally */
+            align-items: center;     /* center vertically */
+            background-color: #f4f7fb;
+        }
+
+        .receipt-box {
+            border: 1px solid #333;
+            padding: 20px;
+            width: 400px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .row {
+            margin-bottom: 10px;
+        }
+
+        hr {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-box">
+        <div class="header">Fee Payment Receipt</div>
+        
+        <div class="row">Academic Year: {{ fee.academic_year }}</div>
+        <div class="row">Amount Paid: ₹{{ fee.amount }}</div>
+        <div class="row">Status: {{ fee.is_paid|yesno:"Paid,Pending" }}</div>
+        <div class="row">Paid On: {{ fee.paid_on|date:"d M Y, h:i A" }}</div>
+        
+        <hr>
+        <p style="text-align:center;">Thank you for your payment!</p>
+    </div>
+</body>
+</html>

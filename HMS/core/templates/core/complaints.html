@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaint Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;           /* space between form and table */
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    form {
+      flex: 1;             /* take equal space */
+      max-width: 400px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 6px;
+      background: #f9f9f9;
+    }
+
+    table {
+      flex: 2;             /* wider than form */
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Make table scrollable if too long */
+    .table-container {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Manage Complaints</h2>
+  <div class="container">
+    <!-- Complaint Form -->
+    <form method="post">
+      {% csrf_token %}
+
+      <label for="id_warden">Warden</label>
+      <select name="warden" id="id_warden" required>
+        {% for w in wardens %}
+          <option value="{{ w.id }}">{{ w.user.username }}</option>
+        {% endfor %}
+      </select> 
+
+      <label for="id_subject">Subject</label>
+      <input type="text" name="subject" id="id_subject" maxlength="50" required>
+
+      <label for="id_description">Description</label>
+      <textarea name="description" id="id_description" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Complaints Table -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Description</th>
+            <th>Warden</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in complaints %}
+          {% if c.status == 'pending' %}
+          <tr>
+            <td>{{ c.subject }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.warden.user.username }}</td>
+            <td>{{ c.status }}</td>
+            <td>
+              {% if not c.resolved_by_student %}
+              <form method="post" action="{% url 'resolve_complaint' c.id %}">
+                {% csrf_token %}
+                <button type="submit">Mark as Resolved</button>
+              </form>
+              {% elif c.resolved_by_student %}
+              <form method="post" action="{% url 'unresolve_complaint' c.id %}">
+                {% csrf_token %}
+                <button type="submit">Mark as UnResolved</button>
+              </form>
+              {% else %}
+                ✅ Resolved
+              {% endif %}
+            </td>
+          </tr>
+          {% endif %}
+          {% empty %}
+          <tr>
+            <td colspan="5">No complaints yet.</td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

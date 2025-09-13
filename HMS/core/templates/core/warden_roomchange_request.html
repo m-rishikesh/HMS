@@ -1,0 +1,52 @@
+{# room_requests.html #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Room Change Requests</title>
+  <link rel="stylesheet" href="{% static 'core/room_request.css' %}">
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Room Change Requests</h1>
+
+    <div class="requests-list">
+      {% for request in roomsrequest %}
+      <article class="request-card {% if request.status|lower == 'resolved' %}resolved{% endif %}" id="req-{{ request.id }}">
+        <div class="request-left">
+          <div class="student-name">{{ request.student.fname }} {{ request.student.lname }}</div>
+          <div class="meta">
+            <span class="reason">Reason: {{ request.reason|default:"No reason provided" }}</span>
+            <span class="submitted">Submitted: {{ request.requested_on }}</span>
+            <span class="submitted">Requested {{ request.requested_room }}</span>
+          </div>
+        </div>
+
+        <div class="request-right">
+          <span class="status-badge {% if request.status|lower == 'resolved' %}badge-resolved{% elif request.status|lower == 'pending' %}badge-pending{% else %}badge-other{% endif %}">
+            {{ request.status }}
+          </span>
+
+          <form method="post" action="{% url 'resolved_change_room' request.id %}" class="resolve-form">
+            {% csrf_token %}
+            <button type="submit" class="btn-resolve" {% if request.status|lower == 'resolved' %}disabled{% endif %}>
+              Approve
+            </button>
+          </form> 
+          <form method="post" action="{% url 'reject_change_room' request.id %}" class="resolve-form">
+            {% csrf_token %}
+            <button type="submit" class="btn-reject" {% if request.status|lower == 'resolved' %}disabled{% endif %}>
+              Reject
+            </button>
+          </form> 
+        </div>
+      </article>
+      {% empty %}
+        <p class="no-requests">No room change requests found.</p>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

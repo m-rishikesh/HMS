@@ -4,6 +4,7 @@
 
     <div class="dashboard">
     <h2>{{ request.user.first_name }}'s Dashboard</h2>
+    
     <div class="options">
         <a href="{% url 'student_profile' %}" class="option">
             <span>Profile</span>
@@ -14,10 +15,17 @@
         <a href="{% url 'complaints_std' %}" class="option">
             <span>Complaints/Maintance Request</span>
         </a>
-        <a href="{% url 'homeurl' %}" class="option">
+        <a href="{% url 'roomchange' %}" class="option">
             <span>Room Change Request</span>
         </a>
+        <a href="{% url 'list_notification' %}" class="option">
+            <span>Notifications</span>
+        </a>
     </div>
+    <form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit">Logout</button>
+</form>
 </div>
 
 </div>

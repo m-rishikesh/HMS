@@ -1,0 +1,37 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f8f8f8;
+    color: #000;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.notification-list {
+    width: 100%;
+}
+
+.notification-item {
+    border: 1px solid #ccc;
+    background-color: #fff;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.notification-item h4.subject {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.notification-item p.description {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+}
+
+.notification-item small.date {
+    color: #666;
+}

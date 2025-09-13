@@ -1,0 +1,28 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'core/dashboard.css' %}">
+
+    <div class="dashboard">
+    <h2>{{ request.user.first_name }}'s Dashboard</h2>
+    
+    <div class="options">
+        <a href="{% url 'change_room' %}" class="option">
+            <span>Room Change Request</span>
+        </a>
+        <a href="{% url 'list_complaint' %}" class="option">
+            <span>Complaints/Maintainance</span>
+        </a>
+        <a href="{% url 'student_list' %}" class="option">
+            <span>Student List</span>
+        </a>
+        <a href="{% url 'notification_create' %}" class="option">
+            <span>Push Notification</span>
+        </a>
+    </div>
+    <form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit">Logout</button>
+</form>
+</div>
+
+</div>

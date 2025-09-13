@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Detail</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #fff;
+      color: #333;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 5px;
+    }
+
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .detail-table th,
+    .detail-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+    }
+
+    .detail-table th {
+      background: #f0f0f0;
+      width: 20%;
+    }
+
+    .actions {
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 6px 12px;
+      text-decoration: none;
+      font-size: 14px;
+      border-radius: 4px;
+      border: 1px solid #444;
+      background: #e0e0e0;
+      color: #000;
+      margin-right: 10px;
+    }
+
+    .btn:hover {
+      background: #d5d5d5;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Details</h2>
+
+  <table class="detail-table">
+    <tr>
+      <th>USN</th>
+      <td>{{ student.usn|upper }}</td>
+    </tr>
+    <tr>
+      <th>Name</th>
+      <td>{{ student.fname }} {{ student.lname }}</td>
+    </tr>
+    <tr>
+      <th>Email</th>
+      <td>{{ student.user.email }}</td>
+    </tr>
+    <tr>
+      <th>Room</th>
+      <td>{{ student.alloted_room }}</td>
+    </tr>
+    <tr>
+      <th>Course</th>
+      <td>{{ student.course }}</td>
+    </tr>
+    <tr>
+      <th>Year</th>
+      <td>{{ student.created_at.year }}</td>
+    </tr>
+  </table>
+
+  <div class="actions">
+    <a href="{% url 'student_list' %}" class="btn">Back to List</a>
+  </div>
+  <h3>Fee Details</h3>
+{% if fees %}
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Academic Year</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fee in fees %}
+            <tr>
+                <td>{{ fee.academic_year }}</td>
+                <td>{{ fee.amount }}</td>
+                <td>
+                    {% if fee.is_paid %}
+                        ✅ Paid
+                    {% else %}
+                        ❌ Unpaid
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No fee records found for this student.</p>
+{% endif %}
+</body>
+</html>

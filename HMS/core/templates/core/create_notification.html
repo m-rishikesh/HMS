@@ -1,0 +1,6 @@
+<h2>Publish Notification</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Publish</button>
+</form>

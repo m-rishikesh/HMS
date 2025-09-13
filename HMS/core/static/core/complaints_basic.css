@@ -1,0 +1,36 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  color: #000;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.complaints-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.complaints-table th,
+.complaints-table td {
+  /* border: 1px solid #000; */
+  padding: 8px;
+  text-align: left;
+}
+
+.complaints-table th {
+  background: #e0e0e0;
+}
+
+button {
+  padding: 4px 8px;
+  border: 1px solid #000;
+  background: #f0f0f0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #dcdcdc;
+}

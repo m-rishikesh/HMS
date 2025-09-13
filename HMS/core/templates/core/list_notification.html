@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="{% static 'core/notifications.css' %}">
+</head>
+<body>
+    <h2>Notifications</h2>
+
+    {% if notifications %}
+        <div class="notification-list">
+            {% for notification in notifications %}
+                <div class="notification-item">
+                    <h4 class="subject">{{ notification.subject }}</h4>
+                    <p class="description">{{ notification.description }}</p>
+                    <small class="date">Published By: <b>{{ notification.published_by|upper }}</b></small><br>
+                    <small class="date">Published on: {{ notification.published_at|date:"d M Y" }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No notifications available.</p>
+    {% endif %}
+</body>
+</html>

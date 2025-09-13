@@ -22,7 +22,11 @@
             <td>{{ fee.paid_on|default:"-" }}</td>
             <td><b>
                 {% if not fee.is_paid %}
-                    <a href={% url "homeurl" %}>Pay</a>
+                     <form method="post" action="{% url 'studentfeepayment' %}">
+                        {% csrf_token %}
+                            <input type="hidden" name="academic_year" value="{{ fee.academic_year }}">
+                            <button type="submit" >Pay Now</button>
+                     </form>
                 {% else %}
                     <a href={% url "receipt" fee.id %}>Receipt</a>
                 {% endif %}

@@ -1,0 +1,48 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaints</title>
+  <link rel="stylesheet" href="{% static 'core/complaints_basic.css' %}">
+</head>
+<body>
+  <h2>Complaints List</h2>
+
+  <table class="complaints-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Student</th>
+        <th>Subject</th>
+        <th>Description</th>
+        <th>Submitted On</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for complaint in complaints %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ complaint.student.username }}</td>
+          <td>{{ complaint.subject }}</td>
+          <td>{{ complaint.description }}</td>
+          <td>{{ complaint.submitted_on|date:"d M Y, H:i" }}</td>
+          <td>{{ complaint.status }}</td>
+          <td>
+            <form method="post" action="{% url 'warden_resolve_complaint' complaint.pk %}">
+              {% csrf_token %}
+              <button type="submit">Mark Resolved</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="7">No complaints found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

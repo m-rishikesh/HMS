@@ -28,7 +28,7 @@ urlpatterns = [
     # ADMIN URL's
     path('admin/', admin.site.urls,name='adminpanel'),
     path('logout/', LogoutView.as_view(next_page='homeurl'),name='logout'),
-    path('',LoginFormView.as_view(),name='homeurl'), # password : puAHO8 , IfGOrc, aBkukl,OFaXvI
+    path('',LoginFormView.as_view(),name='homeurl'), # password : puAHO8 , N6YMo3, aBkukl,OFaXvI,zt3oTv,wKJx0N
     # STUDENT URL's
     path('register',RegisterStudentView.as_view(),name='registerurl'),
     path('student_dashboard/',StudentDashboardView.as_view(),name='student_dashboard'),
